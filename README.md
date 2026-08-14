@@ -1,6 +1,14 @@
-# DeepSeek Harness Desktop Shell
+# Harness Dock
 
-一个与 DeepSeek Harness 上游仓库解耦的 Electron 桌面壳。项目只依赖公开发布的 `@deepseek-ai/dsh` 和 `@deepseek-ai/dsh-web-frontend`，不复制、不修改 Harness 源码。
+**把 Harness 安稳地停靠在桌面。**
+
+Harness Dock 是 DeepSeek Harness 的独立社区桌面启动器。它与上游仓库解耦，只依赖公开发布的 `@deepseek-ai/dsh` 和 `@deepseek-ai/dsh-web-frontend`，不复制、不修改 Harness 源码。
+
+> Harness Dock 与 DeepSeek 无隶属关系，也未获得其官方认可。DeepSeek 与相关名称归各自权利人所有。
+
+## 名称与视觉
+
+“Harness”说明它承载的是 Harness 运行时；“Dock”同时表达桌面入口、进程停靠和本地服务托管。图标由三个互联节点进入底部 Dock 组成，代表插件、Agent 与工具被统一编排后安全地落在本机。深海蓝保留技术产品的沉静感，电光青和少量紫色用于强调连接与运行状态。
 
 ## 工作方式
 
@@ -52,3 +60,7 @@ CLI 路径并未硬编码：启动时读取 `@deepseek-ai/dsh/package.json` 的 
 ## 发布说明
 
 当前配置支持 macOS Apple Silicon (`arm64`)、Windows x64 和 Linux x64。正式分发前应补充平台图标和签名：macOS 需要 Developer ID 与 notarization，Windows 建议配置代码签名证书。未签名的本地测试包仍可生成，但系统可能显示安全提醒。
+
+## 许可证
+
+本项目基于 [MIT License](LICENSE) 开源。DeepSeek Harness 及其依赖仍分别适用其各自的许可证。

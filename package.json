@@ -1,8 +1,9 @@
 {
-  "name": "deepseek-harness-desktop-shell",
+  "name": "harness-dock",
   "version": "0.1.0",
   "private": true,
-  "description": "A decoupled Electron shell for the published DeepSeek Harness runtime.",
+  "license": "MIT",
+  "description": "Harness Dock — an independent desktop launcher for the published DeepSeek Harness runtime.",
   "main": "dist/main.js",
   "type": "module",
   "scripts": {
@@ -31,8 +32,9 @@
     "typescript": "^5.8.0"
   },
   "build": {
-    "appId": "ai.deepseek.harness.desktop",
-    "productName": "DeepSeek Harness",
+    "appId": "dev.harnessdock.desktop",
+    "productName": "Harness Dock",
+    "executableName": "harness-dock",
     "asar": true,
     "files": [
       "dist/**",
@@ -42,9 +44,14 @@
       {
         "from": ".runtime-stage",
         "to": "runtime"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "branding/icon.png"
       }
     ],
     "mac": {
+      "icon": "build/icon.icns",
       "category": "public.app-category.developer-tools",
       "target": ["dmg", "zip"],
       "artifactName": "${productName}-${version}-${arch}.${ext}",
@@ -55,6 +62,7 @@
       "sign": false
     },
     "win": {
+      "icon": "build/icon.ico",
       "target": ["nsis", "zip"],
       "artifactName": "${productName}-${version}-windows-${arch}.${ext}",
       "requestedExecutionLevel": "asInvoker"
@@ -64,10 +72,11 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "DeepSeek Harness",
-      "uninstallDisplayName": "DeepSeek Harness"
+      "shortcutName": "Harness Dock",
+      "uninstallDisplayName": "Harness Dock"
     },
     "linux": {
+      "icon": "build/icon.png",
       "target": ["AppImage", "tar.gz"],
       "artifactName": "${productName}-${version}-linux-${arch}.${ext}",
       "category": "Development",
