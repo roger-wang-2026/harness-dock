@@ -67,6 +67,7 @@ async function createWindow(url: URL): Promise<void> {
 
 app.whenReady().then(async () => {
   try {
+    if (process.platform === 'win32') app.setAppUserModelId('ai.deepseek.harness.desktop');
     createTray();
     host.on('log', line => process.stdout.write(`[dsh] ${line}`));
     host.on('unexpected-exit', async (error: Error) => {

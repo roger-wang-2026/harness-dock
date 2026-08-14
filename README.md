@@ -8,11 +8,11 @@
 2. CLI 参数为 `web --host 127.0.0.1 --port 0`，只监听本机并自动选择空闲端口。
 3. `HostSupervisor` 从输出中解析 readiness URL，随后创建受限 `BrowserWindow`。
 4. 窗口禁用 Node 集成、启用隔离与 sandbox，拒绝权限请求和跨源导航；外部 HTTPS 链接交给系统浏览器。
-5. macOS 关闭窗口时隐藏到托盘；退出时先发 `SIGTERM`，5 秒后仍未退出则 `SIGKILL`。
+5. macOS 关闭窗口时隐藏到托盘；退出时会先请求 Host 退出，5 秒后仍未结束则强制终止。Windows 使用对应的进程终止语义。
 
 ## 开发
 
-需要 macOS Apple Silicon、Node.js 22+ 与 npm。
+需要 Node.js 22+ 与 npm。开发模式支持 macOS、Windows 和 Linux。
 
 ```bash
 npm install
@@ -27,9 +27,15 @@ npm run dev
 npm run check
 npm run pack:mac   # 生成未安装的 arm64 .app 目录
 npm run dist:mac   # 生成 arm64 DMG 和 ZIP
+npm run pack:win   # 生成未安装的 Windows x64 目录
+npm run dist:win   # 生成 Windows x64 NSIS 安装包和 ZIP
+npm run pack:linux # 生成未安装的 Linux x64 目录
+npm run dist:linux # 生成 Linux x64 AppImage 和 tar.gz
 ```
 
 `runtime:stage` 会创建一个临时、最小化的 package，并执行 `npm install --omit=dev`。由此得到 dsh、Web 前端和完整 production dependency closure；electron-builder 将它作为 `Resources/runtime` 打入安装包，避免把可执行 CLI 留在 ASAR 内。用户无需另装 Node.js。
+
+安装包应在对应操作系统上原生构建，以确保平台相关的生产依赖正确安装。仓库内的 GitHub Actions 工作流会并行使用 Windows x64、macOS ARM64 和 Linux x64 runner；支持手动触发，也会在推送 `v*` 标签时自动构建并上传三平台产物。
 
 ## 升级 Harness
 
@@ -45,4 +51,4 @@ CLI 路径并未硬编码：启动时读取 `@deepseek-ai/dsh/package.json` 的 
 
 ## 发布说明
 
-当前配置优先生成 Apple Silicon (`arm64`) 包。正式分发前应补充应用图标、Apple Developer ID 签名和 notarization 凭据；本地开发包不要求这些配置。
+当前配置支持 macOS Apple Silicon (`arm64`)、Windows x64 和 Linux x64。正式分发前应补充平台图标和签名：macOS 需要 Developer ID 与 notarization，Windows 建议配置代码签名证书。未签名的本地测试包仍可生成，但系统可能显示安全提醒。

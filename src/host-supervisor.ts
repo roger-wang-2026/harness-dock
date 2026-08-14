@@ -45,7 +45,8 @@ export class HostSupervisor extends EventEmitter {
         ELECTRON_RUN_AS_NODE: '1',
         NODE_ENV: 'production'
       },
-      stdio: ['ignore', 'pipe', 'pipe']
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true
     });
     this.child = child;
 
@@ -86,13 +87,17 @@ export class HostSupervisor extends EventEmitter {
     if (!child) return;
     this.stopping = true;
     await new Promise<void>(resolveStopped => {
-      const forceTimer = setTimeout(() => child.kill('SIGKILL'), 5_000);
+      const terminate = (force = false) => {
+        if (process.platform === 'win32') child.kill();
+        else child.kill(force ? 'SIGKILL' : 'SIGTERM');
+      };
+      const forceTimer = setTimeout(() => terminate(true), 5_000);
       child.once('exit', () => {
         clearTimeout(forceTimer);
         this.child = undefined;
         resolveStopped();
       });
-      child.kill('SIGTERM');
+      terminate();
     });
   }
 }

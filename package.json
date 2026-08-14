@@ -13,6 +13,10 @@
     "runtime:stage": "npm run build && node dist/scripts/stage-runtime.js",
     "pack:mac": "npm run runtime:stage && electron-builder --mac dir --arm64",
     "dist:mac": "npm run runtime:stage && electron-builder --mac dmg zip --arm64",
+    "pack:win": "npm run runtime:stage && electron-builder --win dir --x64",
+    "dist:win": "npm run runtime:stage && electron-builder --win nsis zip --x64",
+    "pack:linux": "npm run runtime:stage && electron-builder --linux dir --x64",
+    "dist:linux": "npm run runtime:stage && electron-builder --linux AppImage tar.gz --x64",
     "check": "npm run typecheck && npm run build && node dist/scripts/smoke-check.js"
   },
   "dependencies": {
@@ -49,6 +53,25 @@
     },
     "dmg": {
       "sign": false
+    },
+    "win": {
+      "target": ["nsis", "zip"],
+      "artifactName": "${productName}-${version}-windows-${arch}.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DeepSeek Harness",
+      "uninstallDisplayName": "DeepSeek Harness"
+    },
+    "linux": {
+      "target": ["AppImage", "tar.gz"],
+      "artifactName": "${productName}-${version}-linux-${arch}.${ext}",
+      "category": "Development",
+      "maintainer": "DeepSeek Harness Desktop contributors"
     }
   },
   "engines": {
