@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Harness Dock — 把 Harness 安稳地停靠在桌面</title>
+  <meta name="description" content="DeepSeek Harness 的独立社区桌面启动器，安全托管本地服务。">
+  <link rel="canonical" href="https://dsh.yiqiqq.com/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <nav class="nav shell"><a class="brand" href="#top"><span class="dock-mark"><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i><i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i><i class="dock-line"></i></span><span>Harness Dock</span></a><div class="nav-links"><a href="#features">特性</a><a href="#how">原理</a><a href="https://github.com/roger-wang-2026/harness-dock">GitHub ↗</a></div></nav>
+  <section class="hero shell" id="top"><div class="hero-copy"><div class="eyebrow"><span></span> COMMUNITY DESKTOP LAUNCHER</div><h1>把 Harness<br><em>安稳地停靠</em>在桌面。</h1><p>Harness Dock 是 DeepSeek Harness 的独立社区桌面启动器。一个原生入口，安全托管本地服务，让 Agent、插件与工具在你的电脑上即开即用。</p><div class="hero-actions"><a class="primary" href="https://github.com/roger-wang-2026/harness-dock">在 GitHub 查看 ↗</a><a class="secondary" href="#how">了解工作原理 <span>↘</span></a></div><div class="platforms"><span>支持</span><b>macOS</b><i></i><b>Windows</b><i></i><b>Linux</b></div></div>
+  <div class="product-visual"><div class="glow"></div><div class="app-window"><div class="titlebar"><span class="traffic"><i></i><i></i><i></i></span><b>Harness Dock</b><span class="secure">● LOCAL</span></div><aside><span class="dock-mark"><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i><i class="dock-line"></i></span><span class="side-active">⌁</span><span>◇</span><span>⌘</span><span>•••</span></aside><div class="workspace"><div class="status"><span class="pulse"></span> Harness is running <small>127.0.0.1</small></div><h3>你的本地 Harness，<br>已经准备好了。</h3><div class="prompt"><span>›</span><p>告诉 Harness 你想完成什么...</p><kbd>↵</kbd></div><div class="chips"><span>Agent</span><span>Plugins</span><span>Tools</span></div><div class="signal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div></section>
+  <section class="features shell" id="features"><div class="section-head"><span>WHY HARNESS DOCK</span><h2>桌面体验，本地边界。</h2><p>让 Harness 更容易抵达，同时不牺牲你对运行环境的掌控。</p></div><div class="feature-grid"><article><strong>01</strong><div class="feature-icon">⌂</div><h3>只在本机运行</h3><p>服务仅监听 127.0.0.1，并自动选择空闲端口。你的工作区不必暴露在公网。</p></article><article><strong>02</strong><div class="feature-icon">◈</div><h3>受限安全窗口</h3><p>隔离渲染环境、拒绝权限请求与跨源导航，外部链接交给系统浏览器。</p></article><article><strong>03</strong><div class="feature-icon">↯</div><h3>开箱即用</h3><p>Harness 运行时随应用打包，无需单独安装 Node.js，一次打开即可开始工作。</p></article></div></section>
+  <section class="how" id="how"><div class="shell how-grid"><div class="section-head left"><span>HOW IT WORKS</span><h2>从点击图标，<br>到 Harness 就绪。</h2><p>Dock 负责启动、守护与关闭本地 Host；你只需要专注于正在完成的事情。</p><a class="text-link" href="https://github.com/roger-wang-2026/harness-dock#工作方式">查看技术实现 →</a></div><ol class="steps"><li><b>01</b><div><h3>启动本地 Host</h3><p>以安全参数启动 dsh CLI，监听本机并自动分配端口。</p></div></li><li><b>02</b><div><h3>等待服务就绪</h3><p>HostSupervisor 解析就绪地址，再创建应用窗口。</p></div></li><li><b>03</b><div><h3>安全载入工作区</h3><p>隔离、沙箱与导航限制默认开启，始终守住本地边界。</p></div></li><li><b>04</b><div><h3>干净退出</h3><p>应用退出时同步关闭 Host，不在后台留下失控进程。</p></div></li></ol></div></section>
+  <section class="open-source shell"><div class="os-card"><div><span class="mini">OPEN SOURCE · MIT</span><h2>独立、透明、由社区驱动。</h2><p>Harness Dock 与上游代码解耦，只依赖公开发布的软件包。每一行桌面壳代码都可检查、可讨论、可改进。</p></div><a class="primary" href="https://github.com/roger-wang-2026/harness-dock">探索 GitHub 仓库 ↗</a></div></section>
+  <footer class="shell"><a class="brand" href="#top">Harness Dock</a><p>DeepSeek Harness 的独立社区桌面启动器。</p><span>MIT License · Community Project</span></footer>
+</main>
+</body>
+</html>
